@@ -1,0 +1,202 @@
+/* Reset + Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 🌗 Light Theme (default) */
+:root {
+  --bg-color: #f7f9fb;
+  --text-color: #222;
+  --nav-bg: #ffffff;
+  --nav-link: #333;
+  --nav-link-hover: #0077ff;
+  --btn-bg: #0077ff;
+  --btn-hover: #005fcc;
+  --btn-text: white;
+  --logo-bg: #f2f6ff;
+  --border-color: #ccc;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* 🌑 Dark Theme Overrides */
+body.dark {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --nav-bg: #1e1e1e;
+  --nav-link: #ddd;
+  --nav-link-hover: #58aaff;
+  --btn-bg: #444;
+  --btn-hover: #666;
+  --btn-text: #e0e0e0;
+  --logo-bg: #1c1c1c;
+  --border-color: #555;
+  --card-shadow: 0 4px 12px rgba(255, 255, 255, 0.08);
+}
+
+/* Global body styles */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+  z-index: -1;
+  transition: background 0.3s ease;
+}
+
+body.dark::before {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Navigation Bar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--nav-bg);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo section */
+.app-logo {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--logo-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--nav-link-hover);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo-link img {
+  margin-right: 0.5rem;
+  border-radius: 8px;
+}
+
+/* Nav links */
+.nav-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.nav-left a {
+  text-decoration: none;
+  color: var(--nav-link);
+  font-weight: 500;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-left a:hover {
+  color: var(--nav-link-hover);
+}
+
+/* Auth buttons */
+.logButtons {
+  display: flex;
+  gap: 1rem;
+}
+
+.logIn button,
+.logOut button {
+  padding: 0.5rem 1rem;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.logIn button:hover,
+.logOut button:hover {
+  background-color: red;
+}
+
+/* Theme toggle button */
+.theme-toggle button {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.theme-toggle button:hover {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+/* Loading Screen */
+.loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 1.5rem;
+}
+
+/* Card Component */
+.card {
+  box-shadow: var(--card-shadow);
+  border-radius: 12px;
+  background-color: var(--nav-bg);
+  padding: 1rem;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Responsive Navigation */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-left,
+  .logButtons {
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .nav-left a {
+    padding: 0.5rem 0;
+  }
+}

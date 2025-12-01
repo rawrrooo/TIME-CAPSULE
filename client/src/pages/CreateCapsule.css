@@ -1,0 +1,121 @@
+.create-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--nav-bg);
+  color: var(--text-color);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.create-container h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--nav-link-hover);
+  margin-bottom: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Inputs and Textareas */
+input[type="text"],
+input[type="datetime-local"],
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: border 0.3s ease, background-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="datetime-local"]:focus,
+textarea:focus {
+  border-color: var(--nav-link-hover);
+  outline: none;
+}
+
+/* Checkbox styling */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-group label {
+  font-size: 1rem;
+  color: var(--text-color);
+  opacity: 0.9;
+}
+
+/* File input */
+input[type="file"] {
+  font-size: 1rem;
+  color: var(--text-color);
+  background-color: transparent;
+}
+
+/* Buttons */
+button {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover:enabled {
+  background-color: var(--btn-hover);
+}
+
+button:disabled {
+  background-color: #888;
+  cursor: not-allowed;
+}
+
+/* Upload button special class */
+.upload-button {
+  font-style: italic;
+}
+
+/* Uploaded preview */
+.create-container img,
+.create-container video {
+  margin-top: 1rem;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+/* Error text */
+.create-container p[style*="color: red"] {
+  font-weight: bold;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Success text */
+.success-message {
+  color: green;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .create-container {
+    padding: 1.5rem 1rem;
+  }
+}
